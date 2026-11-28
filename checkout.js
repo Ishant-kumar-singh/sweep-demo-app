@@ -1,21 +1,11 @@
 import flagsmith from "flagsmith";
 
 export function checkout(user) {
-  const experience = flagsmith.hasFeature("show_new_checkout")
-    ? "new-checkout"
-    : "classic-checkout";
+  const experience = "new-checkout";
 
-  if (flagsmith.hasFeature("new_onboarding")) {
-    showOnboardingChecklist();
-  } else {
-    showGettingStartedLink();
-  }
+  showOnboardingChecklist();
 
-  if (flagsmith.hasFeature("legacy_banner")) {
-    showLegacyBanner();
-  } else {
-    showCurrentPromotion();
-  }
+  showCurrentPromotion();
 
   // Sweep leaves compound conditions for a person to inspect.
   if (flagsmith.hasFeature("show_new_checkout") && user.isStaff) {
@@ -31,6 +21,6 @@ export function checkout(user) {
 
 // The retired banner should no longer block the current promotion.
 export function renderPromotion() {
-  if (flagsmith.hasFeature("legacy_banner")) return;
+  
   showCurrentPromotion();
 }
